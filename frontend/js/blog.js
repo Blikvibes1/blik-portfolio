@@ -41,7 +41,7 @@ const BlikBlog = (() => {
         '<div class="term-bar"><div class="left" style="color:var(--cyan);">./' + (p.slug || 'post') + '</div></div>' +
         '<div class="term-body">' + cover +
         '<h3 style="margin:0 0 8px;font-family:Orbitron,sans-serif;font-size:14px;">' + escapeHtml(p.title) + '</h3>' +
-        '<p style="font-size:12.5px;color:#9fd;line-height:1.55;margin:0;">' + escapeHtml(excerpt) + '</p></div>';
+        '<p style="font-size:15.5px;color:var(--text-soft);line-height:1.7;margin:0;">' + escapeHtml(excerpt) + '</p></div>';
       card.tabIndex = 0;
       card.addEventListener('click', () => openPost(p));
       host.appendChild(card);

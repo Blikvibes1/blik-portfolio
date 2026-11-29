@@ -1,4 +1,4 @@
-// Theme packs (background + type tokens) + light/dark preference.
+// Theme packs (background + accent tokens). Dark mode only.
 const BlikTheme = (() => {
   const PACKS = {
     'classic-matrix': {
@@ -69,18 +69,6 @@ const BlikTheme = (() => {
     if (sel && sel.value !== id) sel.value = id;
   }
 
-  function applyColorMode(mode) {
-    document.documentElement.setAttribute('data-color-mode', mode);
-    try { localStorage.setItem('blik-color-mode', mode); } catch (e) {}
-    const btn = document.getElementById('colorModeBtn');
-    if (btn) btn.textContent = mode === 'light' ? '☀' : '☾';
-  }
-
-  function toggleColorMode() {
-    const cur = document.documentElement.getAttribute('data-color-mode') || 'dark';
-    applyColorMode(cur === 'dark' ? 'light' : 'dark');
-  }
-
   async function loadRemoteDefault() {
     try {
       if (typeof BlikDB !== 'undefined' && BlikDB.isConfigured()) {
@@ -99,15 +87,9 @@ const BlikTheme = (() => {
     const remote = await loadRemoteDefault();
     applyPack(pack || remote || 'classic-matrix');
 
-    let mode = null;
-    try { mode = localStorage.getItem('blik-color-mode'); } catch (e) {}
-    if (!mode && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      mode = 'light';
-    }
-    applyColorMode(mode || 'dark');
-
-    const btn = document.getElementById('colorModeBtn');
-    if (btn) btn.addEventListener('click', toggleColorMode);
+    // Dark mode only — clear any previously saved light-mode preference.
+    document.documentElement.setAttribute('data-color-mode', 'dark');
+    try { localStorage.removeItem('blik-color-mode'); } catch (e) {}
 
     const sel = document.getElementById('themePackSelect');
     if (sel) {

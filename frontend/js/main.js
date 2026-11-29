@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof BlikContact !== 'undefined') BlikContact.init();
   if (typeof BlikSocials !== 'undefined') BlikSocials.init();
   if (typeof BlikTheme !== 'undefined') BlikTheme.init();
+  if (typeof BlikBackground !== 'undefined') BlikBackground.init('bgCanvas');
   if (typeof BlikI18n !== 'undefined') BlikI18n.init();
   if (typeof BlikVisits !== 'undefined') BlikVisits.init();
   if (typeof BlikAIGuide !== 'undefined') BlikAIGuide.init();
