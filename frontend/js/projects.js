@@ -28,7 +28,7 @@ const BlikProjects = (() => {
     modalBody.innerHTML =
       '<div class="prompt-line">BLIK@SYSTEM:~$ cat ' + p.name + '/README.md</div>' +
       cover +
-      '<p style="font-size:13px; color:#a8f0b6; line-height:1.7;">' + p.desc + '</p>' +
+      '<p style="font-size:16.5px; color:var(--text); line-height:1.75;">' + p.desc + '</p>' +
       '<div class="tag-row">' + tags + '</div>' +
       '<div class="proj-links" style="margin-top:16px;">' +
       '<a href="' + (p.demo || '#') + '" target="_blank" rel="noopener">./run --demo</a> ' +
@@ -90,7 +90,7 @@ const BlikProjects = (() => {
         '<div class="term-bar"><div class="left" style="color:var(--green);">./' + p.name + '</div>' +
         '<div class="term-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div></div>' +
         '<div class="term-body">' + cover +
-        '<p style="font-size:12.5px; color:#9fd; line-height:1.55; margin:0 0 10px;">' + snippet + '</p>' +
+        '<p style="font-size:15.5px; color:var(--text-soft); line-height:1.7; margin:0 0 10px;">' + snippet + '</p>' +
         '<div class="tag-row">' + tags + '</div></div>';
       card.addEventListener('click', () => openModal(p));
       card.addEventListener('keydown', e => {
